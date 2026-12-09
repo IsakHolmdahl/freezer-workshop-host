@@ -76,6 +76,10 @@ Locally, without Docker: `make install`, then `make dev`, then http://localhost:
 On a server: `cp .env.example .env`, fill it in, `make up`. Step by step for AWS:
 `docs/deploy-aws.md`.
 
+As a container on Unraid, its own tailnet node behind a Caddy VPS: `docs/deploy-unraid.md`.
+Every push to `main` builds `ghcr.io/isakholmdahl/freezer-workshop-host` (private package;
+`.github/workflows/image.yml`).
+
 `make test` and `make lint` check the code. Settings: `.env.example` and
 `src/freezerhost/config.py`.
 
