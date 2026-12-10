@@ -1,6 +1,6 @@
 # Builds the host image and pushes it to GHCR on every change to main.
-# The package is public, like the repository; set it public once after the first run
-# (docs/deploy-unraid.md). The image holds code only, no passwords or state.
+# The package is public, like the repository (docs/deploy-unraid.md).
+# The image holds code only, no passwords or state.
 name: image
 
 on:

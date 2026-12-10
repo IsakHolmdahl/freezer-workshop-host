@@ -24,10 +24,8 @@ or merge to `main`:
 | `ghcr.io/isakholmdahl/freezer-workshop-host:sha-<short>` | One commit, to pin or roll back |
 
 The package is public, like the repository, so Unraid pulls it without logging in.
-GHCR creates a new package as private: after the first workflow run, once, open
-GitHub → `IsakHolmdahl` → Packages → `freezer-workshop-host` → Package settings →
-Change visibility → Public. The image holds code only; passwords and state come from
-the container's variables and `/data`.
+The image holds code only; passwords and state come from the container's variables
+and `/data`.
 
 ## The container
 
