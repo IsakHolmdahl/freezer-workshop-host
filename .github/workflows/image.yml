@@ -1,6 +1,6 @@
 # Builds the host image and pushes it to GHCR on every change to main.
-# The package stays private: the image contains the attack. Unraid pulls it with a
-# read:packages token (docs/deploy-unraid.md).
+# The package is public, like the repository; set it public once after the first run
+# (docs/deploy-unraid.md). The image holds code only, no passwords or state.
 name: image
 
 on:

@@ -4,7 +4,8 @@ The hosted side of the agent software factory workshop. One Docker Compose stack
 gives every team an Ica store with ten simulated freezers, attacks the stores at the
 right moment, and shows the organisers where every team is.
 
-**Keep this repository private.** It contains the attack. The teams work in the other
+This repository is public, attack included; nothing secret is committed (passwords,
+tokens and the signing key live in `.env` and `data/`, both gitignored). The teams work in the other
 repository (the store cloud service) and only see `docs/store-api.md`.
 
 ## What a team sees
@@ -77,7 +78,7 @@ On a server: `cp .env.example .env`, fill it in, `make up`. Step by step for AWS
 `docs/deploy-aws.md`.
 
 As a container on Unraid, its own tailnet node behind a Caddy VPS: `docs/deploy-unraid.md`.
-Every push to `main` builds `ghcr.io/isakholmdahl/freezer-workshop-host` (private package;
+Every push to `main` builds `ghcr.io/isakholmdahl/freezer-workshop-host` (public package;
 `.github/workflows/image.yml`).
 
 `make test` and `make lint` check the code. Settings: `.env.example` and

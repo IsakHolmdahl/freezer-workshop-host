@@ -23,14 +23,11 @@ or merge to `main`:
 | `ghcr.io/isakholmdahl/freezer-workshop-host:latest` | The newest `main` |
 | `ghcr.io/isakholmdahl/freezer-workshop-host:sha-<short>` | One commit, to pin or roll back |
 
-**The package is private and must stay private: the image contains the attack.**
-Unraid pulls it with a GitHub token that can only read packages:
-
-1. GitHub (account `IsakHolmdahl`) → Settings → Developer settings → Personal access
-   tokens → Tokens (classic) → scope `read:packages` only.
-2. On the Unraid box, once: `docker login ghcr.io -u IsakHolmdahl` and paste the token.
-   The login is kept in `/root/.docker/config.json`, which Unraid's Docker manager uses
-   when it pulls.
+The package is public, like the repository, so Unraid pulls it without logging in.
+GHCR creates a new package as private: after the first workflow run, once, open
+GitHub → `IsakHolmdahl` → Packages → `freezer-workshop-host` → Package settings →
+Change visibility → Public. The image holds code only; passwords and state come from
+the container's variables and `/data`.
 
 ## The container
 
