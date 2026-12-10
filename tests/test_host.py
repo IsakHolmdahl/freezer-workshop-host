@@ -238,3 +238,13 @@ def test_team_page_gets_each_brief_when_its_stage_is_reached(host):
     assert stages() == [3, 2, 1]
     newest = host.get("/site/team", headers=auth).json()["briefs"][0]
     assert newest["title"] == "Stage 3: an energy and doors screen" and "Hand this" not in newest["markdown"]
+
+
+def test_login_lands_organisers_on_the_map_and_attendees_on_signup(host):
+    to = lambda password, **extra: host.post("/login", data={"password": password, **extra},  # noqa: E731
+                                             follow_redirects=False).headers["location"]
+    assert to("site") == "/"
+    assert to("boss") == "/map"
+    assert to("boss", next="/") == "/map"
+    assert to("site", next="/map") == "/map"
+    assert to("nope") == "/login?failed=1"

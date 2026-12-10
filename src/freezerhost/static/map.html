@@ -39,6 +39,9 @@
     .admin .tools { display: flex; }
     .tools code { flex-basis: 100%; font-size: 12px; overflow-wrap: anywhere; color: var(--muted); }
     .empty { padding: 32px 16px; color: var(--muted); text-align: center; }
+    .organiser { display: none; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 4px;
+                 background: #fff; color: var(--red); }
+    .admin .organiser { display: inline-block; }
     .pin { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 1px 4px #0006; }
     .pin.hot { animation: pulse 1s infinite; background: #b00020 !important; }
     @keyframes pulse { 50% { box-shadow: 0 0 0 10px #b0002033; } }
@@ -49,6 +52,7 @@
 <body>
   <header class="bar">
     <h1>Ica freezer fleet</h1>
+    <span class="organiser">Organiser</span>
     <nav><a href="/">Get a store</a><a href="/logout">Log out</a></nav>
   </header>
   <div class="layout">
@@ -159,7 +163,9 @@
 
       const list = document.getElementById("list");
       list.replaceChildren(...(stores.length ? stores.map((s) => card(s, now, admin))
-                                             : [el("div", "empty", "No stores yet.")]));
+                                             : [el("div", "empty", admin
+                                                 ? "No stores yet. Each store's card gets organiser controls (release wave, skip stage 1, stage 3 done, delete, endpoint and token) once a team signs up."
+                                                 : "No stores yet.")]));
 
       const seen = new Set();
       for (const store of stores) {

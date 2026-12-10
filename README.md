@@ -64,8 +64,9 @@ show up as friction on the Run comparison dashboard.
 ## The map (`/map`)
 
 Everyone with the shared password sees the map and the list (waves are numbered
-only; their names are shown to organisers). Logged in with the
-organiser password you also get, per store: **Release next wave** (do not wait for
+only; their names are shown to organisers). There is no separate admin page: the
+organiser password logs you in to the map (marked **Organiser**), where each store's
+card also gets: **Release next wave** (do not wait for
 the timer), **Skip stage 1** (for a stuck team), **Stage 3 done**, **Delete**, and
 the store's endpoint and token (for a team that lost them).
 

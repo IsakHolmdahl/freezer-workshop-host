@@ -180,7 +180,10 @@ def create_app(settings: Settings | None = None, clock: Callable[[], float] = ti
             request.session["role"] = "visitor"
         else:
             return RedirectResponse("/login?failed=1", status_code=303)
-        return RedirectResponse(next if next.startswith("/") and not next.startswith("//") else "/", status_code=303)
+        target = next if next.startswith("/") and not next.startswith("//") else "/"
+        if target == "/" and request.session["role"] == "admin":
+            target = "/map"  # the organiser controls are on the map
+        return RedirectResponse(target, status_code=303)
 
     @app.get("/logout")
     async def logout(request: Request) -> RedirectResponse:
