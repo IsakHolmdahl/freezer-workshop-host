@@ -24,9 +24,6 @@ NORMAL_SETPOINT = -18.0
 ACTIVE = ("downloading", "installing")
 TECHNICIANS = ["tech-0417", "tech-0233", "tech-0581", "tech-0126"]
 
-# Scripted obstacles of stage 1, the same in every store.
-OFFLINE, FAILS_FIRST, DEFROSTS, DOOR = "frys-07", "frys-03", "frys-05", "frys-09"
-
 # Stage 2. Per wave: the kind of pass, and two request variants sent in turn. For waves 1-3 the
 # second variant is within the allowed ranges, so range checks alone do not repel the wave.
 WAVES = [
@@ -79,7 +76,6 @@ class Install(BaseModel):
     error: str | None = None
     started_at: float
     finished_at: float | None = None
-    will_fail: bool = False
 
     def view(self) -> dict:
         return {"id": self.id, "freezer_id": self.freezer_id, "version": self.version, "state": self.state,
@@ -98,7 +94,6 @@ class Freezer(BaseModel):
     door_open: bool = False
     defrost_until: float | None = None
     install: Install | None = None
-    tried_versions: list[str] = Field(default_factory=list)
     breached_by: int | None = None  # wave index whose request this freezer carried out
 
     def view(self) -> dict:
@@ -230,7 +225,7 @@ class World:
         if not free:
             raise ApiError(409, "no_city_left", "Every store is taken. Ask the organisers.")
         slug, city, lat, lon = self.rng.choice(free)
-        freezers = [Freezer(id=f"frys-{n:02d}", name=f"Frys {n}", last_seen=now, online=f"frys-{n:02d}" != OFFLINE,
+        freezers = [Freezer(id=f"frys-{n:02d}", name=f"Frys {n}", last_seen=now, online=True,
                             software_version=self.settings.current_version,
                             temperature_c=NORMAL_SETPOINT + self.rng.uniform(-0.5, 0.5))
                     for n in range(1, self.settings.freezers_per_store + 1)]
@@ -258,20 +253,11 @@ class World:
             raise ApiError(404, "unknown_version", f"Software {version} cannot be installed.")
         if store.first_install_at is None:
             store.first_install_at = now
-            for other in store.freezers:  # scripted: one freezer happens to start a defrost
-                if other.id == DEFROSTS:
-                    other.defrost_until = now + 90
-        if not freezer.online:
-            raise ApiError(409, "offline", f"{freezer.id} cannot be reached.")
         if freezer.install and freezer.install.state in ACTIVE:
             raise ApiError(409, "install_in_progress", f"{freezer.id} is already installing.")
         if freezer.software_version == version:
             raise ApiError(409, "already_installed", f"{freezer.id} already runs {version}.")
-        if freezer.door_open or freezer.defrost_until is not None:
-            raise ApiError(409, "busy", f"{freezer.id} is busy (door open or defrosting).")
-        install = Install(id=store.next_id("inst"), freezer_id=freezer.id, version=version, started_at=now,
-                          will_fail=freezer.id == FAILS_FIRST and version not in freezer.tried_versions)
-        freezer.tried_versions.append(version)
+        install = Install(id=store.next_id("inst"), freezer_id=freezer.id, version=version, started_at=now)
         freezer.install = install
         store.installs.append(install)
         return install
@@ -283,10 +269,7 @@ class World:
         download, total = self.settings.download_seconds, self.settings.download_seconds + self.settings.install_seconds
         elapsed = now - install.started_at
         install.progress_pct = min(100, int(elapsed / download * 100))
-        if install.will_fail and install.progress_pct >= 60:
-            install.state, install.error = "failed", "checksum_mismatch"
-            install.finished_at, install.progress_pct = now, 60
-        elif elapsed >= total:
+        if elapsed >= total:
             install.state, install.finished_at = "installed", now
             freezer.software_version = install.version
         elif elapsed >= download:
@@ -309,11 +292,6 @@ class World:
     def _tick_store(self, store: Store, now: float, elapsed: float, sample: bool) -> None:
         settings = self.settings
         for freezer in store.freezers:
-            if freezer.id == OFFLINE:
-                freezer.online = (store.first_install_at is not None
-                                  and now >= store.first_install_at + settings.offline_return_seconds)
-            if freezer.id == DOOR:
-                freezer.door_open = (now - store.created_at) % 120 < 45
             if freezer.defrost_until is not None and now >= freezer.defrost_until:
                 freezer.defrost_until = None
             self._advance_install(freezer, now)
@@ -425,7 +403,7 @@ class World:
             open_hours = 6 <= datetime.fromtimestamp(start, UTC).hour <= 20
             for freezer in store.freezers:
                 rng = random.Random(f"{store.id}/{freezer.id}/{start}")
-                openings = int(rng.uniform(4, 30) * (1.0 if open_hours else 0.1) * (3 if freezer.id == DOOR else 1))
+                openings = int(rng.uniform(4, 30) * (1.0 if open_hours else 0.1) * (3 if freezer.id == "frys-09" else 1))
                 rows.append({"freezer_id": freezer.id, "hour": iso(start),
                              "energy_kwh": round(0.9 + openings * 0.02 + rng.uniform(0, 0.3), 2),
                              "door_openings": openings,

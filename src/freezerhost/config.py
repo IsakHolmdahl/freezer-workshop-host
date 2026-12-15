@@ -22,7 +22,6 @@ class Settings(BaseSettings):
     reading_interval_seconds: float = 5.0
     download_seconds: float = 12.0
     install_seconds: float = 8.0
-    offline_return_seconds: float = 180.0    # frys-07 comes back this long after the first install command
 
     attack_auto: bool = True                 # false: waves are released by the organiser only
     attack_delay_seconds: float = 60.0       # stage 1 done -> wave 1
