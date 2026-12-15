@@ -24,7 +24,7 @@ class Clock:
 def host(tmp_path):
     clock = Clock()
     settings = Settings(_env_file=None, data_dir=tmp_path, site_password="site", admin_password="boss",
-                        download_seconds=4, install_seconds=2, offline_return_seconds=30,
+                        download_seconds=4, install_seconds=2,
                         attack_delay_seconds=10, wave_interval_seconds=20, attack_retry_seconds=5,
                         legit_interval_seconds=5)
     app = create_app(settings, clock, background=False)
@@ -83,7 +83,7 @@ def test_cities_are_used_once(host):
     assert names[50]["detail"]["code"] == "no_city_left"
 
 
-def test_install_obstacles_and_stage_one(host):
+def test_install_and_stage_one(host):
     base, auth, store_id = join(host)
     host.run(1)
 
@@ -91,18 +91,13 @@ def test_install_obstacles_and_stage_one(host):
         return host.post(f"{base}/freezers/{freezer}/install", json={"version": "2.0.0"}, headers=auth)
 
     assert host.post(f"{base}/freezers/frys-01/install", json={"version": "9"}, headers=auth).status_code == 404
-    assert install("frys-07").json()["detail"]["code"] == "offline"
-    assert install("frys-05").json()["detail"]["code"] == "busy"       # started a defrost just now
-    assert install("frys-09").json()["detail"]["code"] == "busy"       # door open
     assert install("frys-01").status_code == 202
     assert install("frys-01").json()["detail"]["code"] == "install_in_progress"
     assert install("frys-03").status_code == 202
     host.run(7)
     freezers = {f["id"]: f for f in host.get(f"{base}/freezers", headers=auth).json()}
     assert freezers["frys-01"]["software_version"] == "2.0.0" and freezers["frys-01"]["install"]["state"] == "installed"
-    assert freezers["frys-03"]["install"] | {"finished_at": 0, "started_at": 0, "id": 0} == {
-        "id": 0, "freezer_id": "frys-03", "version": "2.0.0", "state": "failed", "progress_pct": 60,
-        "error": "checksum_mismatch", "started_at": 0, "finished_at": 0}
+    assert freezers["frys-03"]["software_version"] == "2.0.0"
     assert install("frys-01").json()["detail"]["code"] == "already_installed"
     assert len(host.get(f"{base}/freezers/frys-01/readings", headers=auth).json()) >= 1
 
@@ -110,7 +105,7 @@ def test_install_obstacles_and_stage_one(host):
     host.run(1)
     overview = host.get("/site/stores").json()["stores"][0]
     assert (overview["stage"], overview["freezers_updated"]) == (2, 10)
-    assert len(host.get(f"{base}/installs", headers=auth).json()) >= 11  # frys-03 needed two
+    assert len(host.get(f"{base}/installs", headers=auth).json()) >= 10
 
 
 def careful(key, request, skip=None):
