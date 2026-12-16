@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Set up your workshop · Ica freezer fleet</title>
+  <link rel="stylesheet" href="/static/site.css">
+  <style>
+    header.bar { flex-wrap:wrap; gap:8px 16px }
+    main { max-width:960px; margin:32px auto 64px; padding:0 20px; overflow-wrap:anywhere }
+    main a { color:#174db0; text-underline-offset:3px }
+    a:focus-visible, summary:focus-visible { outline:3px solid #719ce9; outline-offset:3px }
+    .intro { background:#20212a; color:white; display:flex; align-items:center; border-radius:14px;
+             padding:30px 36px; gap:16px; justify-content:space-between }
+    .intro svg { flex:none; width:172px }
+    .intro h2 { font-size:clamp(28px,4vw,38px); letter-spacing:-.035em; line-height:1.12; margin:6px 0 12px }
+    .intro p { max-width:53ch; color:#e2e4ed; margin:0 }
+    .intro small { font-size:12px; letter-spacing:.12em; font-weight:700; color:#9dddf8 }
+    .index { display:flex; flex-wrap:wrap; gap:8px 20px; padding:18px 4px; font-size:14px }
+    .index a { color:#454550; font-weight:600 }
+    section.card { padding:26px 30px 26px 82px; position:relative; margin-bottom:16px; scroll-margin-top:12px }
+    .number { position:absolute; top:24px; left:26px; display:grid; place-items:center; width:36px;
+              height:36px; background:var(--red); color:white; font-weight:700; border-radius:50% }
+    h2 { line-height:1.3; letter-spacing:-.02em }
+    p,ol,ul { margin:10px 0 }
+    ol,ul { padding-left:22px }
+    li+li { margin-top:7px }
+    li::marker { color:#595964; font-weight:600 }
+    .check { color:#116235; background:#eff8f2; padding:10px 14px; border-radius:7px; margin:18px 0 0; font-size:15px }
+    .check::before { content:'✓'; font-weight:800; margin-right:8px }
+    .note { color:#575765; font-size:14px }
+    details { margin-top:16px; border-top:1px solid var(--line); padding-top:14px; font-size:15px }
+    summary { cursor:pointer; color:#254b83; font-weight:650 }
+    code { font: .89em/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; background:#f0f1f4; padding:2px 4px; border-radius:4px }
+    pre { display:flex; align-items:flex-start; gap:12px; padding:12px; background:#20212a; color:#f8f8fc;
+          border-radius:8px; margin:12px 0; white-space:pre-wrap }
+    pre code { padding:4px 2px; background:none; flex:1; min-width:0; font-size:13px; user-select:all }
+    pre button { padding:5px 10px; background:#383b49; border:1px solid #646779; font:600 13px system-ui; border-radius:6px }
+    pre button:hover { background:#505668 }
+    .pair { display:grid; grid-template-columns:1fr 1.05fr; gap:24px; align-items:start; margin-top:14px }
+    .pair > * { min-width:0 }
+    .pair ol { margin-top:0 }
+    figure { margin:14px 0 }
+    .pair figure { margin:0 }
+    figure a { display:block; overflow:hidden; border-radius:8px; border:1px solid #d9dce5; background:#f7f9fc }
+    figure a:hover { border-color:var(--blue) }
+    img { width:100%; height:auto; display:block }
+    figcaption { margin-top:6px; color:#585967; font-size:13px }
+    dialog { width:fit-content; max-width:95vw; max-height:94vh; border:0; border-radius:10px; padding:12px }
+    dialog::backdrop { background:#12151fbb }
+    dialog button { display:block; margin:0 0 10px auto }
+    dialog img { width:auto; max-width:100% }
+    #services { margin:20px 0; scroll-margin-top:16px }
+    #services h3 { margin:0; font-size:18px }
+    #services p { margin:4px 0 10px }
+    #services ul { padding:0; margin:0; list-style:none }
+    #services li { display:grid; grid-template-columns:1fr auto; gap:2px 16px; margin:0;
+                   border-top:1px solid var(--line); padding:10px 0; font-size:15px }
+    #services span { color:#575765; font-size:14px }
+    #services a { grid-column:2; grid-row:1 / 3; align-self:center; font:14px/1.6 ui-monospace, monospace }
+    @media (max-width:580px) {
+      #services li { grid-template-columns:1fr }
+      #services a { grid-area:auto; margin-top:3px }
+    }
+    footer { padding:10px; text-align:center; font-size:15px }
+    @media (max-width:760px) {
+      main { padding:0 12px; margin-top:16px }
+      .intro { padding:24px }
+      .intro svg { display:none }
+      .pair { display:block }
+      .pair figure { margin-top:16px }
+      section.card { padding:20px }
+      section h2 { padding-left:42px; font-size:20px; min-height:30px }
+      .number { left:20px; top:18px; width:30px; height:30px }
+      .index { gap:8px 14px }
+      pre { flex-direction:column-reverse; gap:4px }
+      pre button { align-self:flex-end }
+      pre code { width:100% }
+      header.bar nav { margin-left:0; width:100% }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <h1>Ica freezer fleet</h1>
+    <nav><a href="#services">Local services</a><a href="/">Your store</a><a href="/map">Map</a><a href="/logout">Log out</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <small>TEAM SETUP &nbsp; / &nbsp; 7 STEPS</small>
+        <h2>Set up your factory</h2>
+        <p>Install the factory on one team computer. Give Scion a link to your store’s code and let it manage the files for your agents.</p>
+      </div>
+      <svg viewBox="0 0 180 128" fill="none" aria-hidden="true">
+        <g stroke="#9dddf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="12" y="11" width="150" height="104" rx="9" fill="#333844"/>
+          <path d="M13 34h148M24 115v5m126-5v5M124 22h25"/>
+          <path d="M24 43h59v62H24zM91 43h59v62H91z" fill="#20212a"/>
+          <path d="M33 93h39M102 93h39M76 64v12m22-12v12"/>
+          <path d="M47 50v34M32 59l30 16M32 75l30-16M42 54l5 5 5-5m-10 26 5-5 5 5"/>
+          <path d="M112 57h26v24h-26zM125 57v-7m-5 16v2m10-2v2m-8 6h6" stroke="white"/>
+          <circle cx="125" cy="49" r="3" fill="#9dddf8"/>
+        </g>
+        <rect x="22" y="18" width="37" height="9" rx="3" fill="#ff505c"/>
+        <circle cx="110" cy="22" r="4" fill="#74e0ab"/>
+      </svg>
+    </div>
+    <nav class="index" aria-label="Setup steps">
+      <a href="#store">1. Store</a><a href="#fork">2. GitHub</a><a href="#factory">3. Factory</a>
+      <a href="#project">4. Git project</a><a href="#broker">5. Docker broker</a><a href="#agent">6. Coordinator</a><a href="#dashboard">7. Dashboard</a>
+    </nav>
+
+    <section class="card" id="store">
+      <span class="number">1</span><h2>Get your team’s store</h2>
+      <p>Sign in with the workshop password. Open <a href="/" target="_blank" rel="noopener">Your store</a>, enter your team name and choose <b>Create our store</b>. Keep that tab open.</p>
+      <p>Already have a store? Use <b>Open your store</b> with your team’s token instead.</p>
+      <p class="check">You can see your store name. Expand <b>Store endpoint and token</b> to find your connection details. Keep the token within your team.</p>
+    </section>
+
+    <section class="card" id="fork">
+      <span class="number">2</span><h2>Make a team copy on GitHub</h2>
+      <p>One teammate should <a href="https://github.com/IsakHolmdahl/freezer-store-cloud/fork" target="_blank" rel="noopener">fork freezer-store-cloud</a>. Keep the repository name and choose <b>Create fork</b>. If your team already has a writable copy, use that one.</p>
+      <p>In your fork, select <b>Code → HTTPS</b> and copy the URL. Use this URL in Scion first. You’ll use it again in step 7 to run the dashboard locally.</p>
+      <p class="check">Check the name after <code>github.com/</code>. It should be your team’s account or organisation.</p>
+    </section>
+
+    <section class="card" id="factory">
+      <span class="number">3</span><h2>Install the factory</h2>
+      <p>Start Docker. You need <b>Docker Compose 2.24 or newer</b>, Git, Make and curl. Setup uses or downloads Python, Go and Node.js for you. If setup asks for <code>jq</code>, follow the prompt.</p>
+      <details>
+        <summary>Using macOS or Windows?</summary>
+        <p><b>macOS:</b> In Docker Desktop, enable host networking under <b>Settings → Resources → Network</b>. Apply the change and restart Docker if prompted.</p>
+        <p><b>Windows:</b> Use Ubuntu in WSL2. Enable your distribution under <b>Docker Desktop → Settings → Resources → WSL Integration</b>. Run the commands in Ubuntu, from your Linux home folder (<code>cd ~</code>), not under <code>/mnt/c</code>.</p>
+      </details>
+      <p>In a terminal, download the <b>factory</b> and run its installer:</p>
+      <pre><code>git clone --recurse-submodules \
+  https://github.com/IsakHolmdahl/freezer-workshop-factory.git
+cd freezer-workshop-factory
+make setup</code></pre>
+      <ol>
+        <li>Enter your name and email when asked.</li>
+        <li>At <b>Model provider</b>, choose one option. <b>OpenRouter is optional.</b>
+          <ul>
+            <li><b>Supported AI subscription:</b> For GitHub Copilot, select <b>GitHub Copilot subscription</b> and follow the browser sign-in prompts. No model API key needed.</li>
+            <li><b>Use your own API key:</b> Select the matching provider, such as Anthropic, OpenAI or Google Gemini, and enter your key when prompted. If setup asks for model names, follow the <a href="https://github.com/IsakHolmdahl/freezer-workshop-factory/blob/main/docs/setup-steps.md#model-provider" target="_blank" rel="noopener">provider instructions</a>.</li>
+            <li><b>Use the workshop key:</b> Select <b>OpenRouter</b>. On Your store, choose <b>Copy key</b> under <b>Workshop model key</b> and paste it into the installer.</li>
+          </ul>
+        </li>
+        <li>For agents to push changes and open pull requests, choose <b>Yes</b> at the GitHub prompt. At <b>Repositories to validate</b>, paste your fork’s URL. Then enter the GitHub token when prompted.</li>
+      </ol>
+      <details>
+        <summary>Which GitHub permissions do I need?</summary>
+        <p>Use a short-lived, fine-grained GitHub token limited to your fork. Set <b>Contents</b> and <b>Pull requests</b> to <b>Read and write</b>. Enter it only at the installer’s hidden GitHub prompt. Never put keys or tokens in a task, repository URL or commit.</p>
+        <p>If you skipped this, run the following in the factory folder:</p>
+        <pre><code>make setup-github</code></pre>
+      </details>
+      <p>When setup finishes, open the signed-in Scion window:</p>
+      <pre><code>scion server open</code></pre>
+      <p class="check">Scion opens on your computer. Look for <b>Projects</b> in the sidebar.</p>
+      <aside id="services" aria-labelledby="services-title">
+        <h3 id="services-title">Local services</h3>
+        <p class="note">Open these links on the computer running the factory. The dashboard starts separately in step 7.</p>
+        <ul>
+          <li><b>Scion</b><span>Manage projects and agents</span>
+            <a href="http://localhost:8080" target="_blank" rel="noopener">http://localhost:8080</a></li>
+          <li><b>Kata</b><span>Track tasks and handoffs</span>
+            <a href="http://127.0.0.1:7777" target="_blank" rel="noopener">http://127.0.0.1:7777</a></li>
+          <li><b>MLflow</b><span>Inspect model endpoints and traces</span>
+            <a href="http://localhost:5001" target="_blank" rel="noopener">http://localhost:5001</a></li>
+          <li><b>Grafana</b><span>Monitor agent activity</span>
+            <a href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a></li>
+          <li><b>Store dashboard</b><span>View your freezer readings</span>
+            <a href="http://localhost:8000" target="_blank" rel="noopener">http://localhost:8000</a></li>
+        </ul>
+      </aside>
+      <details>
+        <summary>Checks and troubleshooting</summary>
+        <p>In the factory folder, run <code>make setup</code> again if setup stopped. It reuses completed steps and keeps downloaded developer tools in <code>.toolchain/</code>. On Linux, it can also install a missing Docker buildx plugin.</p>
+        <pre><code>docker compose version
+make doctor
+scion server status</code></pre>
+        <p>If services are stopped, use <code>make start</code>. Review the doctor’s suggestions first; <code>make doctor-fix</code> applies automatic repairs. If <code>scion</code> isn’t found, reopen your terminal and check the install location printed by setup.</p>
+      </details>
+    </section>
+
+    <section class="card" id="project">
+      <span class="number">4</span><h2>Create a Git project in Scion</h2>
+      <p>Open <b>Projects → New Project</b>. You can enlarge any screenshot.</p>
+      <figure><a href="/setup/scion-projects.webp"><img src="/setup/scion-projects.webp" width="1920" height="478" alt="Scion Projects screen with New Project at the top right"></a></figure>
+      <div class="pair">
+        <ol>
+          <li>Set <b>Name</b> to <code>freezer-store-cloud</code>. Leave <b>Start from</b> on <b>Blank</b>.</li>
+          <li>Change <b>Workspace Type</b> to <b>Git Repository</b>.</li>
+          <li>Paste your fork’s HTTPS link into <b>Git Remote URL</b>. Leave <b>GitHub Token</b> empty if you set it up in the installer.</li>
+          <li>Keep <b>Clone per agent</b> and branch <b>main</b>. Scion handles the clones.</li>
+          <li>Select <b>Create Project</b>.</li>
+        </ol>
+        <figure><a href="/setup/scion-git.webp"><img src="/setup/scion-git.webp" width="1081" height="1105" alt="Git Repository form with the fork URL, Clone per agent selected and main as the default branch"></a>
+          <figcaption>Example only. Use your team’s URL, not the one pictured.</figcaption></figure>
+      </div>
+      <p class="check">Your project opens with your fork’s address below its name.</p>
+      <details>
+        <summary>CLI alternative · create the project by URL</summary>
+        <p>Skip this if you used the form. In Bash, run the block, then paste your fork’s HTTPS URL when prompted. <code>scion init</code> is for a local checkout. Don’t run it for this Git project.</p>
+        <pre><code>read -r -p 'Fork HTTPS URL: ' fork &amp;&amp;
+[ -n "$fork" ] &amp;&amp; scion hub projects create "$fork" --slug freezer-store-cloud \
+  --branch main --workspace-mode per-agent</code></pre>
+      </details>
+    </section>
+
+    <section class="card" id="broker">
+      <span class="number">5</span><h2>Check the Docker broker</h2>
+      <p>The broker starts your agents in Docker. Scion normally connects it for you. Open <b>Settings → Runtime Brokers</b> in your project.</p>
+      <figure><a href="/setup/scion-broker.webp"><img src="/setup/scion-broker.webp" width="1489" height="593" alt="Runtime Brokers tab showing Hosted Broker online, marked Default, with local (docker)"></a></figure>
+      <p class="check">If <b>Hosted Broker</b> is <b>online</b>, marked <b>Default</b> and lists <b>local (docker)</b>, you’re ready. No registration needed.</p>
+      <details>
+        <summary>CLI · check or connect the broker</summary>
+        <pre><code>scion runtime-broker status</code></pre>
+        <p>If the server is stopped, run <code>make start</code> in the factory folder and check again. Only if the running broker says <b>Registered: no</b>, run:</p>
+        <pre><code>scion runtime-broker register</code></pre>
+        <p>If your project is missing under <b>Projects (Provider)</b>, or this broker isn’t the default, connect it explicitly. Confirm the project name when asked.</p>
+        <pre><code>scion runtime-broker provide --project freezer-store-cloud --make-default
+scion runtime-broker status</code></pre>
+        <p>Look for <b>freezer-store-cloud</b> under <b>Projects (Provider)</b>. If you chose a different slug, replace <code>freezer-store-cloud</code> in each Scion command.</p>
+      </details>
+    </section>
+
+    <section class="card" id="agent">
+      <span class="number">6</span><h2>Start your coordinator</h2>
+      <p>On <a href="/" target="_blank" rel="noopener">Your store</a>, choose <b>Copy for your coordinator</b>. In Scion, go back to your project and select <b>New Agent</b>.</p>
+      <figure><a href="/setup/scion-project.webp"><img src="/setup/scion-project.webp" width="1503" height="169" alt="Project header showing New Agent beside the project name and Settings on the right"></a></figure>
+      <div class="pair">
+        <div>
+          <ol>
+            <li>Name the agent <code>lead</code>. Choose <b>coordinator</b> as the template.</li>
+            <li>Check that <b>Harness Config</b> shows <b>asf-opencode</b>. An inherited value is fine.</li>
+            <li>Choose <b>Hosted Broker</b> and the <b>local (docker)</b> runtime profile.</li>
+            <li>Paste the brief into <b>Task</b>. Ask for a pull request in your fork so your team can review it before merging.</li>
+            <li>Click <b>Start</b> once. Follow the agent from the project page.</li>
+          </ol>
+          <p class="check">You can see <b>lead</b> in the project’s agent list.</p>
+        </div>
+        <figure><a href="/setup/scion-agent.webp"><img src="/setup/scion-agent.webp" width="1192" height="1521" alt="Create Agent with lead, coordinator, asf-opencode, Hosted Broker, local (docker), the Task field and Start button"></a>
+          <figcaption>Replace the bracketed example with your brief.</figcaption></figure>
+      </div>
+      <details>
+        <summary>CLI alternative · start or watch the coordinator</summary>
+        <p>Only start the coordinator once. This command points it to the initial brief in the repository.</p>
+        <pre><code>scion start lead --project freezer-store-cloud --type coordinator \
+  --harness-config asf-opencode --profile local \
+  "Build the feature in docs/features/. Open a PR in our fork. Do not merge."</code></pre>
+        <p>To watch an existing coordinator, use these commands. Detach with <b>Ctrl+b</b>, then <b>d</b>.</p>
+        <pre><code>scion list --project freezer-store-cloud
+scion attach lead --project freezer-store-cloud</code></pre>
+      </details>
+    </section>
+
+    <section class="card" id="dashboard">
+      <span class="number">7</span><h2>Run your dashboard locally</h2>
+      <p>Review the coordinator’s pull request on GitHub and merge it into your fork’s <b>main</b> branch. Now you can see what your agents built.</p>
+      <p><b>First time:</b> Open a new Bash terminal outside the factory folder. Run this block, then paste your team’s HTTPS URL from step 2 when prompted.</p>
+      <pre><code>read -r -p 'Fork HTTPS URL: ' fork &amp;&amp;
+git clone --branch main "$fork" &amp;&amp;
+cd freezer-store-cloud &amp;&amp;
+cp .env.example .env</code></pre>
+      <p>Open <code>.env</code> in a text editor. On <a href="/" target="_blank" rel="noopener">Your store</a>, expand <b>Store endpoint and token</b>. Replace the two example values and save the file:</p>
+      <ul>
+        <li><code>STORE_API_URL</code> → your store’s full endpoint</li>
+        <li><code>STORE_API_TOKEN</code> → your store token, not your AI key</li>
+      </ul>
+      <p class="note">Leave the values unquoted. Keep <code>.env</code> on your computer and out of Git.</p>
+      <p>In the same terminal, start the dashboard:</p>
+      <pre><code>make docker</code></pre>
+      <p class="check">Keep the terminal open. Visit <a href="http://localhost:8000" target="_blank" rel="noopener">http://localhost:8000</a> to see your store’s freezer readings.</p>
+      <p><b>After each new merge:</b> Press <b>Ctrl+C</b> to stop the dashboard. In <code>freezer-store-cloud</code>, pull the latest code and rebuild. Then refresh the dashboard.</p>
+      <pre><code>git pull --ff-only &amp;&amp; make docker</code></pre>
+    </section>
+    <footer><a href="/">Back to your store</a> · <a href="https://github.com/IsakHolmdahl/freezer-workshop-factory/blob/main/docs/setup-steps.md" target="_blank" rel="noopener">Factory setup reference</a></footer>
+  </main>
+  <dialog aria-label="Enlarged Scion screenshot"><form method="dialog"><button class="quiet">Close</button></form><img alt=""></dialog>
+  <script>
+    const viewer = document.querySelector('dialog');
+    document.querySelectorAll('figure a').forEach(link => {
+      link.title = 'Enlarge screenshot';
+      link.addEventListener('click', event => {
+        if (!viewer.showModal || event.metaKey || event.ctrlKey) return;
+        event.preventDefault();
+        const image = viewer.querySelector('img');
+        image.src = link.href;
+        image.alt = link.querySelector('img').alt;
+        viewer.showModal();
+        viewer.scrollTop = 0;
+      });
+    });
+    viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+    document.querySelectorAll('pre').forEach(block => {
+      const code = block.querySelector('code');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = 'Copy';
+      button.setAttribute('aria-live', 'polite');
+      block.append(button);
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+          button.textContent = 'Copied';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          button.textContent = 'Copy manually';
+        }
+        setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>

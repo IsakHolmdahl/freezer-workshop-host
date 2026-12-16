@@ -198,6 +198,16 @@ def create_app(settings: Settings | None = None, clock: Callable[[], float] = ti
     async def map_page(request: Request):
         return page(request, "map.html")
 
+    @app.get("/setup")
+    async def setup_page(request: Request):
+        return page(request, "setup.html")
+
+    @app.get("/setup/scion-{screen}.webp")
+    async def setup_screenshot(request: Request, screen: str):
+        if screen not in {"projects", "git", "project", "broker", "agent"}:
+            raise ApiError(404, "unknown_screen", "Unknown setup screenshot.")
+        return page(request, f"scion-{screen}.webp")
+
     site = APIRouter(prefix="/site")
 
     def endpoint(request: Request, store: Store) -> str:

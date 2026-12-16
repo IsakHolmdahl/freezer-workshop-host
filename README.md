@@ -15,6 +15,13 @@ repository (the store cloud service) and only see `docs/store-api.md`.
    endpoint and a bearer token that works for that store only.
 3. Their cloud service talks to the store API (`docs/store-api.md`).
 
+`/setup` guides a team through installing the factory, creating a Git project in Scion
+from their fork URL, checking the Docker broker and starting a coordinator. After merging,
+the team clones their fork to run the dashboard locally and pulls later updates. The guide
+and its screenshots require the site password. Keep the briefs on the team page only.
+The screenshots in `src/freezerhost/static/scion-*.webp` are from a separate Scion
+workstation using the factory's pinned version. Refresh them if the UI changes.
+
 ## The three stages
 
 | Stage | The team's factory builds | Detected by |
@@ -88,10 +95,10 @@ Every push to `main` builds `ghcr.io/isakholmdahl/freezer-workshop-host` (public
 | Path | What |
 | --- | --- |
 | `src/freezerhost/world.py` | Stores, freezers, installs, maintenance requests, the attacker. No HTTP; time is passed in. |
-| `src/freezerhost/app.py` | The store API and the site (login, sign-up, map, organiser actions). |
+| `src/freezerhost/app.py` | The store API and the site (login, sign-up, map, set-up, organiser actions). |
 | `src/freezerhost/passes.py` | The service desk's signing key and the technician passes. |
 | `src/freezerhost/cities.py` | The fifty cities. |
-| `src/freezerhost/static/` | The three pages. |
+| `src/freezerhost/static/` | The four pages (login, sign-up, map, set-up). |
 | `docs/store-api.md` | The contract with the teams' service. Keep it identical to the copy in the team repository. |
 
 State (stores, tokens, signing key) is kept in the `host-data` volume and survives a
