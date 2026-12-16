@@ -130,7 +130,13 @@ cd freezer-workshop-factory
 make setup</code></pre>
       <ol>
         <li>Enter your name and email when asked.</li>
-        <li>Keep <b>OpenRouter</b>. On Your store, choose <b>Copy key</b> under <b>Workshop model key</b> and paste it at the provider prompt. No key? Ask an organiser.</li>
+        <li>At <b>Model provider</b>, choose one option. <b>OpenRouter is optional.</b>
+          <ul>
+            <li><b>Supported AI subscription:</b> For GitHub Copilot, select <b>GitHub Copilot subscription</b> and follow the browser sign-in prompts. No model API key needed.</li>
+            <li><b>Use your own API key:</b> Select the matching provider, such as Anthropic, OpenAI or Google Gemini, and enter your key when prompted. If setup asks for model names, follow the <a href="https://github.com/IsakHolmdahl/freezer-workshop-factory/blob/main/docs/setup-steps.md#model-provider" target="_blank" rel="noopener">provider instructions</a>.</li>
+            <li><b>Use the workshop key:</b> Select <b>OpenRouter</b>. On Your store, choose <b>Copy key</b> under <b>Workshop model key</b> and paste it into the installer.</li>
+          </ul>
+        </li>
         <li>For agents to push changes and open pull requests, choose <b>Yes</b> at the GitHub prompt. At <b>Repositories to validate</b>, paste your fork’s URL. Then enter the GitHub token when prompted.</li>
       </ol>
       <details>

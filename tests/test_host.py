@@ -269,8 +269,9 @@ def test_setup_page_needs_the_password_and_is_reached_from_the_other_pages(host)
                      "three stages", "git clone https://github.com/IsakHolmdahl/freezer-store-cloud"):
         assert obsolete.lower() not in page.text.lower()
     assert host.settings.llm_api_key not in page.text
-    for command in (".toolchain/", "OpenRouter", "freezer-store-cloud/fork"):
-        assert command in page.text
+    for phrase in (".toolchain/", "OpenRouter is optional", "GitHub Copilot", "your own API key",
+                   "freezer-store-cloud/fork"):
+        assert phrase in page.text
     for path in ("/", "/map"):
         assert '<a href="/setup">Set up</a>' in host.get(path).text
 
