@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Set up everything</title>
+  <link rel="stylesheet" href="/static/site.css">
+  <style>
+    main.setup { max-width: 860px; }
+    .setup .card + .card { margin-top: 16px; }
+    p.lead.big { font-size: 17px; }
+    .fig { display: block; width: 100%; height: auto; }
+    .fig text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: var(--muted); }
+    .fig text.title { font-size: 13px; font-weight: 700; fill: var(--ink); }
+
+    ol.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+    li.step { position: relative; padding-left: 58px; }
+    li.step + li.step { margin-top: 16px; }
+    li.step > .num { position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 50%;
+                     background: var(--red); color: #fff; font-weight: 700; font-size: 18px;
+                     display: grid; place-items: center; }
+    li.step > h3 { margin: 7px 0 6px; font-size: 19px; }
+    li.step > p { margin: 0 0 10px; }
+    li.step > p.small { font-size: 14px; color: var(--muted); }
+    .who { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .02em; padding: 2px 8px;
+           border-radius: 999px; background: #f2f2f4; color: var(--muted); vertical-align: 2px; margin-left: 8px; }
+    .done { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--green);
+            background: #f0f7f1; border-radius: 8px; padding: 8px 12px; margin: 10px 0 0; }
+    .done b { color: var(--green); }
+    .tick { flex: none; font-weight: 700; }
+    figure.cmd { position: relative; margin: 10px 0; }
+    figure.cmd pre { margin: 0; padding: 12px 84px 12px 14px; background: #1c1c1e; border-radius: 8px;
+                     overflow-x: auto; }
+    figure.cmd code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+                      color: #f2f2f4; white-space: pre-wrap; overflow-wrap: anywhere; }
+    figure.cmd code .c { color: #9a9aa2; }
+    figure.cmd button { position: absolute; top: 8px; right: 8px; background: #2b2b31; border-color: #4a4a52;
+                        color: #e4e4e7; font-weight: 500; font-size: 12px; padding: 5px 10px; }
+    figure.cmd button:hover { border-color: #8a8a92; }
+    figure.cmd button.copied { background: var(--green); border-color: var(--green); color: #fff; }
+    code.inline { background: #f2f2f4; padding: 1px 5px; border-radius: 4px; font-size: 14px;
+                  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    ul.plain { margin: 8px 0 10px; padding-left: 20px; }
+    ul.plain li { margin-bottom: 4px; }
+    table.services { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0 0; }
+    table.services td { padding: 6px 0; border-bottom: 1px solid var(--line); }
+    table.services td:first-child { color: var(--muted); }
+    table.services td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+
+    .track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+    .track > div { border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+    .track .badge { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+                    color: #fff; font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+    .track h4 { margin: 0 0 4px; font-size: 15px; }
+    .track p { margin: 0; font-size: 13px; color: var(--muted); }
+    .track .by { display: block; margin-top: 8px; font-size: 12px; color: var(--ink); font-weight: 600; }
+    @media (max-width: 700px) { .track { grid-template-columns: 1fr; } }
+    details.help { margin-top: 16px; }
+    details.help summary { cursor: pointer; font-weight: 600; }
+    details.help[open] summary { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <h1>Ica freezer fleet</h1>
+    <nav><a href="/">Your store</a><a href="/map">Map</a><a href="/logout">Log out</a></nav>
+  </header>
+
+  <main class="setup">
+    <section class="card">
+      <h2>Set up everything</h2>
+      <p class="lead big">Six steps from nothing to a factory that ships software for your store. Do them once,
+        on your own machine, then let the agents work.</p>
+      <svg class="fig" viewBox="0 0 780 210" role="img" aria-label="Your machine runs the factory, which talks
+        over HTTPS to the hosted store API, which reaches the ten freezers of your store.">
+        <!-- your machine -->
+        <rect x="6" y="26" width="224" height="150" rx="14" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+        <rect x="26" y="46" width="92" height="62" rx="6" fill="#f6f5f3" stroke="#e4e4e7"/>
+        <path d="M34 58h76M34 68h76M34 78h52M34 88h64" stroke="#c9c9ce" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="150" cy="58" r="9" fill="#2563eb"/>
+        <circle cx="176" cy="58" r="9" fill="#7c3aed"/>
+        <circle cx="202" cy="58" r="9" fill="#15803d"/>
+        <circle cx="150" cy="84" r="9" fill="#d97706"/>
+        <circle cx="176" cy="84" r="9" fill="#2563eb"/>
+        <circle cx="202" cy="84" r="9" fill="#e3000b"/>
+        <path d="M150 103h61" stroke="#c9c9ce" stroke-width="3" stroke-linecap="round"/>
+        <text class="title" x="26" y="146">Your machine</text>
+        <text x="26" y="164">the factory: agents in containers</text>
+
+        <!-- HTTPS, both ways -->
+        <path d="M244 97h44" stroke="#c9c9ce" stroke-width="2"/>
+        <path d="M288 97l-7-5v10z" fill="#c9c9ce"/>
+        <path d="M288 113h-44" stroke="#c9c9ce" stroke-width="2"/>
+        <path d="M244 113l7-5v10z" fill="#c9c9ce"/>
+        <text x="266" y="90" text-anchor="middle">HTTPS</text>
+
+        <!-- hosted store API -->
+        <rect x="300" y="26" width="200" height="150" rx="14" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+        <g transform="translate(15,0)">
+          <path d="M357 74a17 17 0 0 1 33-4 12 12 0 0 1 22 5 12 12 0 0 1-3 23h-49a13 13 0 0 1-3-24z"
+                fill="#2563eb" opacity=".12" stroke="#2563eb" stroke-width="2"/>
+          <rect x="373" y="88" width="17" height="13" rx="3" fill="#2563eb"/>
+          <path d="M376 88v-4a6 6 0 0 1 12 0v4" stroke="#2563eb" stroke-width="2" fill="none"/>
+        </g>
+        <text class="title" x="320" y="146">Store API</text>
+        <text x="320" y="164">hosted, not yours to change</text>
+
+        <!-- one way from there to the store -->
+        <path d="M508 101h46" stroke="#c9c9ce" stroke-width="2"/>
+        <path d="M554 101l-7-5v10z" fill="#c9c9ce"/>
+
+        <!-- the store -->
+        <rect x="570" y="26" width="204" height="150" rx="14" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+        <rect x="622" y="44" width="98" height="76" rx="7" fill="#f6f5f3" stroke="#1c1c1e" stroke-width="2"/>
+        <path d="M622 60h98" stroke="#1c1c1e" stroke-width="2"/>
+        <rect x="629" y="66" width="84" height="47" rx="4" fill="#ffffff" stroke="#e4e4e7"/>
+        <circle cx="638" cy="85" r="6.5" fill="#2563eb"/>
+        <circle cx="656" cy="85" r="6.5" fill="#2563eb"/>
+        <circle cx="674" cy="85" r="6.5" fill="#2563eb"/>
+        <circle cx="692" cy="85" r="6.5" fill="#2563eb"/>
+        <circle cx="710" cy="85" r="6.5" fill="#2563eb"/>
+        <circle cx="638" cy="103" r="6.5" fill="#2563eb"/>
+        <circle cx="656" cy="103" r="6.5" fill="#2563eb"/>
+        <circle cx="674" cy="103" r="6.5" fill="#2563eb"/>
+        <circle cx="692" cy="103" r="6.5" fill="#2563eb"/>
+        <circle cx="710" cy="103" r="6.5" fill="#2563eb"/>
+        <text class="title" x="590" y="146">Your Ica store</text>
+        <text x="590" y="164">ten freezers, one every 5 s</text>
+      </svg>
+    </section>
+
+    <section class="card">
+      <h2>The six steps</h2>
+      <p class="lead">Every step takes a few minutes. Commands go in a terminal on your own machine.</p>
+      <ol class="steps">
+
+        <li class="step">
+          <span class="num" aria-hidden="true">1</span>
+          <h3>Get your store<span class="who">on this site</span></h3>
+          <p>You are already logged in. On the <a href="/">Your store</a> page, type your team name and press
+            <b>Create our store</b>. You are given an Ica store in Sweden, a <b>store endpoint</b> and a
+            <b>bearer token</b>.</p>
+          <p class="small">The same page shows the shared <b>workshop model key</b> for your agents. Keep both
+            safe: the token is the only way back into your store.</p>
+          <p class="done"><span class="tick">✓</span><span>Done when the endpoint and the token are visible under
+            <i>Store endpoint and token</i>.</span></p>
+        </li>
+
+        <li class="step">
+          <span class="num" aria-hidden="true">2</span>
+          <h3>Prepare your machine<span class="who">once</span></h3>
+          <p>Everything runs locally, in Docker. Install, if you have not already:</p>
+          <ul class="plain">
+            <li>Docker — Docker Engine with the Compose v2 plugin (2.24 or newer), or Docker Desktop</li>
+            <li><code class="inline">git</code> and <code class="inline">make</code></li>
+            <li>Go 1.26 or newer, Node.js with npm, and Python 3.10 or newer</li>
+          </ul>
+          <p class="small">On Windows: install WSL2 (<code class="inline">wsl --install -d Ubuntu</code>) and turn
+            on Docker Desktop's WSL integration. Clone the repositories <b>inside</b> the WSL filesystem, never
+            under <code class="inline">/mnt/c</code>.</p>
+          <p class="done"><span class="tick">✓</span><span>Done when <code class="inline">docker compose version</code>
+            prints 2.24 or newer.</span></p>
+        </li>
+
+        <li class="step">
+          <span class="num" aria-hidden="true">3</span>
+          <h3>Set up the factory<span class="who">your agents' machine</span></h3>
+          <p>The factory is the team of agents that builds your service. Clone it and let setup install it:</p>
+          <figure class="cmd">
+            <pre><code>git clone --recurse-submodules \
+  https://github.com/IsakHolmdahl/freezer-workshop-factory.git
+cd freezer-workshop-factory
+make setup</code></pre>
+            <button class="copy" type="button">Copy</button>
+          </figure>
+          <p>Setup asks for your name and email and for <b>one</b> credential: the model provider and its API key.
+            Choose <b>OpenRouter</b> and paste the <b>workshop model key</b> from step 1 — no other account is
+            needed. Setup can be run again at any time; finished steps are skipped.</p>
+          <table class="services">
+            <tr><td>Scion web UI — your agents, live</td><td>http://localhost:8080</td></tr>
+            <tr><td>Kata — tasks and handoffs</td><td>http://127.0.0.1:7777</td></tr>
+            <tr><td>MLflow — model router and traces</td><td>http://localhost:5001</td></tr>
+            <tr><td>Grafana — agent telemetry</td><td>http://localhost:3000</td></tr>
+          </table>
+          <p class="done"><span class="tick">✓</span><span>Done when <code class="inline">make doctor</code> reports
+            no problems.</span></p>
+        </li>
+
+        <li class="step">
+          <span class="num" aria-hidden="true">4</span>
+          <h3>Give the factory something to build<span class="who">your product</span></h3>
+          <p>Your cloud service is a small program that reads your freezers through the store API. Clone the
+            starting code and hand it your store:</p>
+          <figure class="cmd">
+            <pre><code>git clone https://github.com/IsakHolmdahl/freezer-store-cloud.git
+cd freezer-store-cloud
+make install
+cp .env.example .env      <span class="c"># fill in the endpoint and token from step 1</span>
+make dev                  <span class="c"># a look at the dashboard, against a fake store</span></code></pre>
+            <button class="copy" type="button">Copy</button>
+          </figure>
+          <p class="small">Nothing you write by hand: the agents write the code. <code class="inline">make dev</code>
+            is only there so you can see what the dashboard looks like before the work starts.</p>
+          <p class="done"><span class="tick">✓</span><span>Done when the dashboard answers on
+            <code class="inline">http://localhost:8000</code> and shows ten freezers.</span></p>
+        </li>
+
+        <li class="step">
+          <span class="num" aria-hidden="true">5</span>
+          <h3>Point Scion at your repository, and connect your Docker broker<span class="who">the important bit</span></h3>
+          <p>Scion runs every agent in a container. Your machine's <b>runtime broker</b> is what starts those
+            containers with Docker: it must be registered with the Hub and be a <b>provider</b> for the project.
+            Run this in the product checkout from step 4:</p>
+          <figure class="cmd">
+            <pre><code>cd freezer-store-cloud
+scion init                       <span class="c"># create the project here</span>
+scion runtime-broker status      <span class="c"># online, and registered?</span>
+scion runtime-broker provide --make-default <span class="c"># serves this project</span></code></pre>
+            <button class="copy" type="button">Copy</button>
+          </figure>
+          <p>If the status says the broker is not registered, register it once:</p>
+          <figure class="cmd">
+            <pre><code>scion runtime-broker register</code></pre>
+            <button class="copy" type="button">Copy</button>
+          </figure>
+          <p class="small">Run <code class="inline">scion init</code> once in every repository you want agents to
+            work in. From the factory checkout, <code class="inline">make doctor</code> checks that each project's
+            broker, providers and checkout path agree, and <code class="inline">make doctor-fix</code> repairs
+            what it can.</p>
+          <svg class="fig" viewBox="0 0 780 132" role="img" aria-label="The scion command talks to the Hub, which
+            talks to the runtime broker, which starts agent containers with Docker.">
+            <rect x="6" y="14" width="150" height="56" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+            <text class="title" x="81" y="40" text-anchor="middle">scion</text>
+            <text x="81" y="58" text-anchor="middle">you type commands</text>
+            <path d="M164 42h26" stroke="#c9c9ce" stroke-width="2"/><path d="M190 42l-7-5v10z" fill="#c9c9ce"/>
+            <rect x="196" y="14" width="150" height="56" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+            <text class="title" x="271" y="40" text-anchor="middle">Hub :8080</text>
+            <text x="271" y="58" text-anchor="middle">projects and roles</text>
+            <path d="M354 42h26" stroke="#c9c9ce" stroke-width="2"/><path d="M380 42l-7-5v10z" fill="#c9c9ce"/>
+            <rect x="380" y="14" width="200" height="56" rx="10" fill="#ffffff" stroke="#e3000b" stroke-width="2"/>
+            <text class="title" x="480" y="40" text-anchor="middle">Runtime broker :9800</text>
+            <text x="480" y="58" text-anchor="middle">starts containers with Docker</text>
+            <path d="M584 42h22" stroke="#c9c9ce" stroke-width="2"/><path d="M606 42l-7-5v10z" fill="#c9c9ce"/>
+            <rect x="612" y="14" width="162" height="56" rx="10" fill="#ffffff" stroke="#e4e4e7" stroke-width="2"/>
+            <text class="title" x="693" y="40" text-anchor="middle">Agent container</text>
+            <text x="693" y="58" text-anchor="middle">an agent at work</text>
+            <text x="390" y="92" text-anchor="middle">scion init makes the project · provide --make-default connects the broker to it</text>
+          </svg>
+          <p class="done"><span class="tick">✓</span><span>Done when <code class="inline">scion runtime-broker
+            status</code> shows the broker <b>online</b> and lists your project under <i>Projects (Provider)</i>.</span></p>
+        </li>
+
+        <li class="step">
+          <span class="num" aria-hidden="true">6</span>
+          <h3>Start the factory on your brief<span class="who">stage 1</span></h3>
+          <p>In the product checkout, start a coordinator with the stage 1 brief (it is in
+            <code class="inline">docs/features/remote-software-installation.md</code>):</p>
+          <figure class="cmd">
+            <pre><code>scion start stage1 --type coordinator \
+  "Build the feature in docs/features/remote-software-installation.md"
+scion list                    <span class="c"># what is running</span>
+scion attach stage1           <span class="c"># watch it work (detach: Ctrl-b, d)</span></code></pre>
+            <button type="button" class="copy">Copy</button>
+          </figure>
+          <p>You can also start and watch agents in the Scion web UI on
+            <code class="inline">http://localhost:8080</code>. When stage 2 and stage 3 begin, their briefs appear
+            on your store page: copy them and hand them to the same coordinator.</p>
+          <p class="done"><span class="tick">✓</span><span>Done when agents are running and your store page shows
+            freezers moving to 2.0.0.</span></p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>The three stages</h2>
+      <p class="lead">Each stage is one job for your factory, on the same store. The map shows where every team is.</p>
+      <div class="track">
+        <div>
+          <span class="badge" style="background:var(--blue)" aria-hidden="true">1</span>
+          <h4>Remote software installation</h4>
+          <p>Get software 2.0.0 onto all ten freezers without visiting the store. Every freezer is online and
+            every install succeeds, about 20 seconds after the command.</p>
+          <span class="by">Detected by: all ten freezers report 2.0.0</span>
+        </div>
+        <div>
+          <span class="badge" style="background:var(--amber)" aria-hidden="true">2</span>
+          <h4>Security fix</h4>
+          <p>Freezers on 2.0.0 forward technician requests to your service, and someone starts forging them.
+            Your service must repel four waves and still approve the genuine technicians.</p>
+          <span class="by">Detected by: four waves repelled, none of the genuine ones rejected</span>
+        </div>
+        <div>
+          <span class="badge" style="background:var(--violet)" aria-hidden="true">3</span>
+          <h4>A new screen</h4>
+          <p>Your store's energy and door data is already in the API. Have the factory build a screen that
+            actually uses it.</p>
+          <span class="by">Detected by: your service fetches <code class="inline">/energy</code> — an organiser
+            then presses <b>Stage 3 done</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>If something is wrong</h2>
+      <ul class="plain">
+        <li><code class="inline">make doctor</code> in the factory checkout names the problem and the fix;
+          <code class="inline">make doctor-fix</code> also applies the safe repairs.</li>
+        <li><code class="inline">scion server status</code> and <code class="inline">scion runtime-broker status</code>
+          say whether the Hub and the Docker broker are up.</li>
+        <li>An agent starts but does nothing: check the broker is a provider for <b>this</b> project —
+          <code class="inline">scion runtime-broker status</code> lists the projects it serves.</li>
+        <li>Lost your token, or the dashboard reports a sync error: an organiser can show your endpoint and token
+          again on the <a href="/map">map</a>, and they must match <code class="inline">.env</code> exactly.</li>
+        <li>No model answers, or endpoints fail their test call: the workshop model key is one-day only, and the
+          three model names (<code class="inline">small</code>, <code class="inline">medium</code>,
+          <code class="inline">large</code>) are set in <code class="inline">asf.local.yaml</code>.</li>
+      </ul>
+      <p class="small">The factory's own documentation is the reference:
+        <code class="inline">docs/setup-steps.md</code> and <code class="inline">docs/agent-roles.md</code> in the
+        repository you cloned.</p>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll("figure.cmd").forEach((figure) => {
+      const button = figure.querySelector("button.copy"), code = figure.querySelector("code");
+      if (!button || !code) return;
+      button.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(code.textContent);
+        button.textContent = "Copied";
+        button.classList.add("copied");
+        setTimeout(() => { button.textContent = "Copy"; button.classList.remove("copied"); }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>

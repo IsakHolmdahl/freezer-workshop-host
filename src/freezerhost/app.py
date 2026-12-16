@@ -198,6 +198,10 @@ def create_app(settings: Settings | None = None, clock: Callable[[], float] = ti
     async def map_page(request: Request):
         return page(request, "map.html")
 
+    @app.get("/setup")
+    async def setup_page(request: Request):
+        return page(request, "setup.html")
+
     site = APIRouter(prefix="/site")
 
     def endpoint(request: Request, store: Store) -> str:

@@ -254,3 +254,15 @@ def test_llm_key_is_shown_only_after_login(host):
     response = host.get("/site/llm-key")
     assert response.json() == {"key": "sk-test-key", "note": "Test note"}
     assert response.headers["cache-control"] == "no-store"
+
+
+def test_setup_page_needs_the_password_and_is_reached_from_the_other_pages(host):
+    redirect = host.get("/setup", follow_redirects=False)
+    assert (redirect.status_code, redirect.headers["location"]) == (303, "/login?next=/setup")
+    host.post("/login", data={"password": "site"})
+    page = host.get("/setup")
+    assert page.status_code == 200 and "Set up everything" in page.text
+    for command in ("scion init", "scion runtime-broker provide --make-default", "make setup"):
+        assert command in page.text
+    for path in ("/", "/map"):
+        assert '<a href="/setup">Set up</a>' in host.get(path).text
