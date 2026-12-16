@@ -78,7 +78,7 @@
   <main>
     <div class="intro">
       <div>
-        <small>TEAM SETUP &nbsp; / &nbsp; 6 STEPS</small>
+        <small>TEAM SETUP &nbsp; / &nbsp; 7 STEPS</small>
         <h2>Set up your factory</h2>
         <p>Install the factory on one team computer. Give Scion a link to your store’s code and let it manage the files for your agents.</p>
       </div>
@@ -98,7 +98,7 @@
     </div>
     <nav class="index" aria-label="Setup steps">
       <a href="#store">1. Store</a><a href="#fork">2. GitHub</a><a href="#factory">3. Factory</a>
-      <a href="#project">4. Git project</a><a href="#broker">5. Docker broker</a><a href="#agent">6. Coordinator</a>
+      <a href="#project">4. Git project</a><a href="#broker">5. Docker broker</a><a href="#agent">6. Coordinator</a><a href="#dashboard">7. Dashboard</a>
     </nav>
 
     <section class="card" id="store">
@@ -111,7 +111,7 @@
     <section class="card" id="fork">
       <span class="number">2</span><h2>Make a team copy on GitHub</h2>
       <p>One teammate should <a href="https://github.com/IsakHolmdahl/freezer-store-cloud/fork" target="_blank" rel="noopener">fork freezer-store-cloud</a>. Keep the repository name and choose <b>Create fork</b>. If your team already has a writable copy, use that one.</p>
-      <p>In your fork, select <b>Code → HTTPS</b> and copy the URL. You’ll paste it into Scion. There’s no need to clone the store code on your computer.</p>
+      <p>In your fork, select <b>Code → HTTPS</b> and copy the URL. Use this URL in Scion first. You’ll use it again in step 7 to run the dashboard locally.</p>
       <p class="check">Check the name after <code>github.com/</code>. It should be your team’s account or organisation.</p>
     </section>
 
@@ -123,7 +123,7 @@
         <p><b>macOS:</b> In Docker Desktop, enable host networking under <b>Settings → Resources → Network</b>. Apply the change and restart Docker if prompted.</p>
         <p><b>Windows:</b> Use Ubuntu in WSL2. Enable your distribution under <b>Docker Desktop → Settings → Resources → WSL Integration</b>. Run the commands in Ubuntu, from your Linux home folder (<code>cd ~</code>), not under <code>/mnt/c</code>.</p>
       </details>
-      <p>In a terminal, download just the <b>factory</b> and run its installer:</p>
+      <p>In a terminal, download the <b>factory</b> and run its installer:</p>
       <pre><code>git clone --recurse-submodules \
   https://github.com/IsakHolmdahl/freezer-workshop-factory.git
 cd freezer-workshop-factory
@@ -229,21 +229,27 @@ scion runtime-broker status</code></pre>
         <pre><code>scion list --project freezer-store-cloud
 scion attach lead --project freezer-store-cloud</code></pre>
       </details>
-      <details>
-        <summary>After review · run the dashboard without a local checkout</summary>
-        <p>Review and merge the pull request in your fork. In Bash, build directly from your public fork’s main branch. Paste the same HTTPS URL ending in <code>.git</code> when asked.</p>
-        <pre><code>read -r -p 'Fork HTTPS URL: ' fork &amp;&amp;
-docker build -t storecloud:local "${fork}#main"</code></pre>
-        <p>Open <b>Store endpoint and token</b> on Your store. Run this block and enter both values at the prompts. The token stays hidden.</p>
-        <pre><code>(
-  read -r -p 'Store endpoint: ' STORE_API_URL &amp;&amp;
-  read -rs -p 'Store token: ' STORE_API_TOKEN &amp;&amp;
-  export STORE_API_URL STORE_API_TOKEN &amp;&amp;
-  docker run --rm -p 127.0.0.1:8000:8000 -v storecloud-data:/data \
-    -e STORE_API_URL -e STORE_API_TOKEN storecloud:local
-)</code></pre>
-        <p>Keep the terminal open and visit <a href="http://localhost:8000" target="_blank" rel="noopener">your dashboard</a>. Stop it with <b>Ctrl+C</b> before rebuilding.</p>
-      </details>
+    </section>
+
+    <section class="card" id="dashboard">
+      <span class="number">7</span><h2>Run your dashboard locally</h2>
+      <p>Review the coordinator’s pull request on GitHub and merge it into your fork’s <b>main</b> branch. Now you can see what your agents built.</p>
+      <p><b>First time:</b> Open a new Bash terminal outside the factory folder. Run this block, then paste your team’s HTTPS URL from step 2 when prompted.</p>
+      <pre><code>read -r -p 'Fork HTTPS URL: ' fork &amp;&amp;
+git clone --branch main "$fork" &amp;&amp;
+cd freezer-store-cloud &amp;&amp;
+cp .env.example .env</code></pre>
+      <p>Open <code>.env</code> in a text editor. On <a href="/" target="_blank" rel="noopener">Your store</a>, expand <b>Store endpoint and token</b>. Replace the two example values and save the file:</p>
+      <ul>
+        <li><code>STORE_API_URL</code> → your store’s full endpoint</li>
+        <li><code>STORE_API_TOKEN</code> → your store token, not your AI key</li>
+      </ul>
+      <p class="note">Leave the values unquoted. Keep <code>.env</code> on your computer and out of Git.</p>
+      <p>In the same terminal, start the dashboard:</p>
+      <pre><code>make docker</code></pre>
+      <p class="check">Keep the terminal open. Visit <a href="http://localhost:8000" target="_blank" rel="noopener">http://localhost:8000</a> to see your store’s freezer readings.</p>
+      <p><b>After each new merge:</b> Press <b>Ctrl+C</b> to stop the dashboard. In <code>freezer-store-cloud</code>, pull the latest code and rebuild. Then refresh the dashboard.</p>
+      <pre><code>git pull --ff-only &amp;&amp; make docker</code></pre>
     </section>
     <footer><a href="/">Back to your store</a> · <a href="https://github.com/IsakHolmdahl/freezer-workshop-factory/blob/main/docs/setup-steps.md" target="_blank" rel="noopener">Factory setup reference</a></footer>
   </main>

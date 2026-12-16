@@ -265,8 +265,12 @@ def test_setup_page_needs_the_password_and_is_reached_from_the_other_pages(host)
     for command in ("make setup", "scion hub projects create", "scion runtime-broker provide --project",
                     "scion runtime-broker status", "scion start", "scion list", "scion attach", "scion server open"):
         assert command in page.text
-    for obsolete in ("make dev", "make install", "cd freezer-store-cloud", "stage 1", "stage 2", "stage 3",
-                     "three stages", "git clone https://github.com/IsakHolmdahl/freezer-store-cloud"):
+    for step in ('id="dashboard"', 'git clone --branch main "$fork"', "cd freezer-store-cloud", "cp .env.example .env",
+                 "git pull --ff-only", "make docker", "http://localhost:8000"):
+        assert step in page.text
+    for obsolete in ("make dev", "make install", "without a local checkout", "${fork}#main",
+                     "stage 1", "stage 2", "stage 3", "three stages",
+                     "git clone https://github.com/IsakHolmdahl/freezer-store-cloud"):
         assert obsolete.lower() not in page.text.lower()
     assert host.settings.llm_api_key not in page.text
     for phrase in (".toolchain/", "OpenRouter is optional", "GitHub Copilot", "your own API key",

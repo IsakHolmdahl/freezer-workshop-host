@@ -16,7 +16,8 @@ repository (the store cloud service) and only see `docs/store-api.md`.
 3. Their cloud service talks to the store API (`docs/store-api.md`).
 
 `/setup` guides a team through installing the factory, creating a Git project in Scion
-from their fork URL, checking the Docker broker and starting a coordinator. The guide
+from their fork URL, checking the Docker broker and starting a coordinator. After merging,
+the team clones their fork to run the dashboard locally and pulls later updates. The guide
 and its screenshots require the site password. Keep the briefs on the team page only.
 The screenshots in `src/freezerhost/static/scion-*.webp` are from a separate Scion
 workstation using the factory's pinned version. Refresh them if the UI changes.
