@@ -51,7 +51,18 @@
     dialog::backdrop { background:#12151fbb }
     dialog button { display:block; margin:0 0 10px auto }
     dialog img { width:auto; max-width:100% }
-    .tools { display:flex; gap:8px 20px; flex-wrap:wrap; font-size:14px }
+    #services { margin:20px 0; scroll-margin-top:16px }
+    #services h3 { margin:0; font-size:18px }
+    #services p { margin:4px 0 10px }
+    #services ul { padding:0; margin:0; list-style:none }
+    #services li { display:grid; grid-template-columns:1fr auto; gap:2px 16px; margin:0;
+                   border-top:1px solid var(--line); padding:10px 0; font-size:15px }
+    #services span { color:#575765; font-size:14px }
+    #services a { grid-column:2; grid-row:1 / 3; align-self:center; font:14px/1.6 ui-monospace, monospace }
+    @media (max-width:580px) {
+      #services li { grid-template-columns:1fr }
+      #services a { grid-area:auto; margin-top:3px }
+    }
     footer { padding:10px; text-align:center; font-size:15px }
     @media (max-width:760px) {
       main { padding:0 12px; margin-top:16px }
@@ -73,7 +84,7 @@
 <body>
   <header class="bar">
     <h1>Ica freezer fleet</h1>
-    <nav><a href="/">Your store</a><a href="/map">Map</a><a href="/logout">Log out</a></nav>
+    <nav><a href="#services">Local services</a><a href="/">Your store</a><a href="/map">Map</a><a href="/logout">Log out</a></nav>
   </header>
   <main>
     <div class="intro">
@@ -148,14 +159,29 @@ make setup</code></pre>
       <p>When setup finishes, open the signed-in Scion window:</p>
       <pre><code>scion server open</code></pre>
       <p class="check">Scion opens on your computer. Look for <b>Projects</b> in the sidebar.</p>
+      <aside id="services" aria-labelledby="services-title">
+        <h3 id="services-title">Local services</h3>
+        <p class="note">Open these links on the computer running the factory. The dashboard starts separately in step 7.</p>
+        <ul>
+          <li><b>Scion</b><span>Manage projects and agents</span>
+            <a href="http://localhost:8080" target="_blank" rel="noopener">http://localhost:8080</a></li>
+          <li><b>Kata</b><span>Track tasks and handoffs</span>
+            <a href="http://127.0.0.1:7777" target="_blank" rel="noopener">http://127.0.0.1:7777</a></li>
+          <li><b>MLflow</b><span>Inspect model endpoints and traces</span>
+            <a href="http://localhost:5001" target="_blank" rel="noopener">http://localhost:5001</a></li>
+          <li><b>Grafana</b><span>Monitor agent activity</span>
+            <a href="http://localhost:3000" target="_blank" rel="noopener">http://localhost:3000</a></li>
+          <li><b>Store dashboard</b><span>View your freezer readings</span>
+            <a href="http://localhost:8000" target="_blank" rel="noopener">http://localhost:8000</a></li>
+        </ul>
+      </aside>
       <details>
-        <summary>Checks, troubleshooting and local tools</summary>
+        <summary>Checks and troubleshooting</summary>
         <p>In the factory folder, run <code>make setup</code> again if setup stopped. It reuses completed steps and keeps downloaded developer tools in <code>.toolchain/</code>. On Linux, it can also install a missing Docker buildx plugin.</p>
         <pre><code>docker compose version
 make doctor
 scion server status</code></pre>
         <p>If services are stopped, use <code>make start</code>. Review the doctor’s suggestions first; <code>make doctor-fix</code> applies automatic repairs. If <code>scion</code> isn’t found, reopen your terminal and check the install location printed by setup.</p>
-        <div class="tools"><a href="http://localhost:8080" target="_blank" rel="noopener">Scion · agents</a><a href="http://127.0.0.1:7777" target="_blank" rel="noopener">Kata · tasks</a><a href="http://localhost:5001" target="_blank" rel="noopener">MLflow · traces</a><a href="http://localhost:3000" target="_blank" rel="noopener">Grafana · metrics</a></div>
       </details>
     </section>
 

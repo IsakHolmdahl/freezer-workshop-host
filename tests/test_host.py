@@ -273,6 +273,11 @@ def test_setup_page_needs_the_password_and_is_reached_from_the_other_pages(host)
                      "git clone https://github.com/IsakHolmdahl/freezer-store-cloud"):
         assert obsolete.lower() not in page.text.lower()
     assert host.settings.llm_api_key not in page.text
+    assert 'href="#services"' in page.text
+    services = page.text.split('id="services"', 1)[1].split('</aside>', 1)[0]
+    for address in ("localhost:8080", "127.0.0.1:7777", "localhost:5001", "localhost:3000", "localhost:8000"):
+        assert f'href="http://{address}"' in services
+        assert f'>http://{address}</a>' in services
     for phrase in (".toolchain/", "OpenRouter is optional", "GitHub Copilot", "your own API key",
                    "freezer-store-cloud/fork"):
         assert phrase in page.text
