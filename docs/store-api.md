@@ -77,7 +77,6 @@ store, oldest first).
 | `downloading` | The freezer fetches the software. `progress_pct` rises 0–100. |
 | `installing` | The freezer installs and restarts. |
 | `installed` | Done. `software_version` of the freezer is now the new version. |
-| `failed` | Not installed; `error` says why. The freezer keeps its old version and can be told to install again. |
 
 The command is refused with `409` and one of these codes:
 

@@ -23,10 +23,8 @@ repository (the store cloud service) and only see `docs/store-api.md`.
 | 2 Security fix | Fixes in how their service approves technician requests | All four waves repelled, genuine requests still approved |
 | 3 New UI element | A new monitoring screen on the energy data | The store has fetched `/energy`; you press **Stage 3 done** after seeing the screen |
 
-Stage 1 obstacles, the same in every store: `frys-07` is offline until 3 minutes after
-the first install command; `frys-03` fails its first install (`checksum_mismatch`);
-`frys-05` starts a defrost when the first command arrives; the door of `frys-09` is
-open 45 seconds of every two minutes.
+Stage 1 has no obstacles: every freezer is online and every install succeeds, about
+20 seconds after the command. **Skip stage 1** completes any install still running.
 
 Stage 2 starts 60 seconds after stage 1 is done. Freezers on 2.0.0 forward technician
 requests to the team's service, which must approve or reject each. Genuine requests
