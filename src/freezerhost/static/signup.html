@@ -35,6 +35,23 @@
     .brief .text code { background: #f2f2f4; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
     details.older > summary { cursor: pointer; font-weight: 600; }
     details.older[open] > summary { margin-bottom: 12px; }
+    .llm { margin-bottom: 16px; padding: 20px 24px; color: #fff; border: 0;
+           background: linear-gradient(135deg, #1c1c1e 0%, #2b2b31 100%); box-shadow: 0 6px 20px rgba(0,0,0,.12); }
+    .llm header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .llm .icon { width: 36px; height: 36px; border-radius: 9px; background: var(--red); display: grid;
+                 place-items: center; flex: none; }
+    .llm h2 { font-size: 17px; margin: 0; }
+    .llm header p { margin: 0; font-size: 13px; color: #b9b9c0; }
+    .llm .field { display: flex; align-items: stretch; gap: 8px; }
+    .llm code { flex: 1; min-width: 0; display: flex; align-items: center; padding: 10px 14px; border-radius: 8px;
+                background: #0e0e10; border: 1px solid #3a3a42; color: #f2f2f4; font-size: 13.5px;
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all;
+                cursor: pointer; user-select: all; }
+    .llm button.ghost { background: transparent; border-color: #4a4a52; color: #e4e4e7; font-weight: 500;
+                        padding: 0 12px; font-size: 13px; }
+    .llm button.ghost:hover { border-color: #8a8a92; }
+    .llm button.copied { background: var(--green); border-color: var(--green); }
+    .llm .note { margin: 10px 0 0; font-size: 13px; color: #b9b9c0; }
   </style>
 </head>
 <body>
@@ -42,6 +59,26 @@
     <h1>Ica freezer fleet</h1>
     <nav><a href="/map">Map</a><a href="/logout">Log out</a></nav>
   </header>
+
+  <section class="card llm" id="llm" hidden aria-labelledby="llm-title">
+    <header>
+      <span class="icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/>
+          <path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+      </span>
+      <div>
+        <h2 id="llm-title">Workshop model key</h2>
+        <p>Use it for your factory's agents during the workshop.</p>
+      </div>
+    </header>
+    <div class="field">
+      <code id="llm-key" title="Click to select"></code>
+      <button class="ghost" id="llm-show" type="button" aria-pressed="false">Show</button>
+      <button id="llm-copy" type="button">Copy key</button>
+    </div>
+    <p class="note" id="llm-note" hidden></p>
+  </section>
 
   <main class="narrow" id="start">
     <form class="card" id="signup">
@@ -221,6 +258,40 @@
     document.querySelectorAll("[data-copy]").forEach((button) => button.replaceWith(
       copyButton("Copy", () => $(button.dataset.copy).textContent)));
     window.addEventListener("focus", () => { if (token) document.title = "Your store"; });
+
+    // The shared model key: fetched only after login, masked until "Show", copied in full either way.
+    const llm = {key: null, shown: false};
+    const mask = (key) => key.length > 16 ? `${key.slice(0, 10)}${"•".repeat(12)}${key.slice(-4)}` : "•".repeat(12);
+    const drawKey = () => {
+      $("llm-key").textContent = llm.shown ? llm.key : mask(llm.key);
+      $("llm-show").textContent = llm.shown ? "Hide" : "Show";
+      $("llm-show").setAttribute("aria-pressed", String(llm.shown));
+    };
+    const placeKey = () => {                           // keep the card at the top of whichever view is open
+      const view = $("page").hidden ? $("start") : $("page");
+      if (llm.key && $("llm").parentElement !== view) view.prepend($("llm"));
+    };
+    async function loadKey() {
+      const response = await fetch("/site/llm-key", {cache: "no-store"});
+      if (!response.ok) return;
+      const {key, note} = await response.json();
+      if (!key) return;
+      llm.key = key;
+      drawKey();
+      if (note) { $("llm-note").textContent = note; $("llm-note").hidden = false; }
+      placeKey();
+      $("llm").hidden = false;
+    }
+    $("llm-show").addEventListener("click", () => { llm.shown = !llm.shown; drawKey(); });
+    $("llm-key").addEventListener("click", () => { if (!llm.shown) { llm.shown = true; drawKey(); } });
+    $("llm-copy").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(llm.key);
+      $("llm-copy").textContent = "Copied";
+      $("llm-copy").classList.add("copied");
+      setTimeout(() => { $("llm-copy").textContent = "Copy key"; $("llm-copy").classList.remove("copied"); }, 1500);
+    });
+    new MutationObserver(placeKey).observe($("page"), {attributes: true, attributeFilter: ["hidden"]});
+    loadKey();
 
     if (token) enter(token, false);
   </script>
