@@ -186,7 +186,10 @@ def test_organiser_controls_and_restart(host, tmp_path):
     host.post("/login", data={"password": "boss"})
     admin = f"/site/admin/stores/{store_id}"
     assert host.post(f"{admin}/release-wave").json()["detail"]["code"] == "stage1_not_done"
+    assert host.post(f"{base}/freezers/frys-01/install", json={"version": "2.0.0"}, headers=auth).status_code == 202
     assert host.post(f"{admin}/force-stage1").status_code == 200
+    install = host.get(f"{base}/freezers", headers=auth).json()[0]["install"]
+    assert (install["state"], install["progress_pct"], install["error"]) == ("installed", 100, None)  # never failed
     host.run(2)
     assert host.post(f"{admin}/release-wave").json() == {"released": 1}
     listing = host.get("/site/stores").json()["stores"][0]

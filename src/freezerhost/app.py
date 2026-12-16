@@ -245,7 +245,7 @@ def create_app(settings: Settings | None = None, clock: Callable[[], float] = ti
 
     @site.post("/admin/stores/{store_id}/force-stage1", dependencies=[Depends(admin)])
     async def force_stage1(store_id: str) -> dict:
-        world.force_stage1(found(store_id))
+        world.force_stage1(found(store_id), clock())
         return {"ok": True}
 
     @site.post("/admin/stores/{store_id}/stage3-done", dependencies=[Depends(admin)])

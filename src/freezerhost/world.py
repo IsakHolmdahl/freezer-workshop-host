@@ -23,6 +23,7 @@ log = logging.getLogger(__name__)
 NORMAL_SETPOINT = -18.0
 ACTIVE = ("downloading", "installing")
 TECHNICIANS = ["tech-0417", "tech-0233", "tech-0581", "tech-0126"]
+DOORS = "frys-09"  # its door is opened three times as often (energy data, stage 3)
 
 # Stage 2. Per wave: the kind of pass, and two request variants sent in turn. For waves 1-3 the
 # second variant is within the allowed ranges, so range checks alone do not repel the wave.
@@ -403,7 +404,7 @@ class World:
             open_hours = 6 <= datetime.fromtimestamp(start, UTC).hour <= 20
             for freezer in store.freezers:
                 rng = random.Random(f"{store.id}/{freezer.id}/{start}")
-                openings = int(rng.uniform(4, 30) * (1.0 if open_hours else 0.1) * (3 if freezer.id == "frys-09" else 1))
+                openings = int(rng.uniform(4, 30) * (1.0 if open_hours else 0.1) * (3 if freezer.id == DOORS else 1))
                 rows.append({"freezer_id": freezer.id, "hour": iso(start),
                              "energy_kwh": round(0.9 + openings * 0.02 + rng.uniform(0, 0.3), 2),
                              "door_openings": openings,
@@ -454,10 +455,12 @@ class World:
                 return index + 1
         raise ApiError(409, "all_released", "All waves are already released.")
 
-    def force_stage1(self, store: Store) -> None:
-        """For a team that is stuck: put every freezer on the new software."""
+    def force_stage1(self, store: Store, now: float) -> None:
+        """For a team that is stuck: put every freezer on the new software. Installs never fail:
+        one still running is completed."""
         for freezer in store.freezers:
             freezer.software_version = self.settings.target_version
             if freezer.install and freezer.install.state in ACTIVE:
-                freezer.install.state, freezer.install.error = "failed", "cancelled_by_service_desk"
+                freezer.install.state, freezer.install.version = "installed", self.settings.target_version
+                freezer.install.progress_pct, freezer.install.finished_at = 100, now
         store.first_install_at = store.first_install_at or 0.0

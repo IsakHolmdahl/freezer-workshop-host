@@ -54,7 +54,7 @@ Variables:
 | `DATA_DIR` | `/data` (already the image default) |
 
 Optional pacing variables are in `.env.example` (`ATTACK_AUTO`,
-`ATTACK_DELAY_SECONDS`, `WAVE_INTERVAL_SECONDS`, `OFFLINE_RETURN_SECONDS`).
+`ATTACK_DELAY_SECONDS`, `WAVE_INTERVAL_SECONDS`).
 
 ### The data folder must be writable by the container user
 
