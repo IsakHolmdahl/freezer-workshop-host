@@ -15,10 +15,11 @@ repository (the store cloud service) and only see `docs/store-api.md`.
    endpoint and a bearer token that works for that store only.
 3. Their cloud service talks to the store API (`docs/store-api.md`).
 
-`/setup` walks a team through the whole installation (prerequisites, the factory,
-`scion init` and the Docker runtime broker, the product checkout) in six steps. Like
-the other pages it is behind the shared password; only `/static/site.css` and `/login`
-are served without it.
+`/setup` guides a team through installing the factory, creating a Git project in Scion
+from their fork URL, checking the Docker broker and starting a coordinator. The guide
+and its screenshots require the site password. Keep the briefs on the team page only.
+The screenshots in `src/freezerhost/static/scion-*.webp` are from a separate Scion
+workstation using the factory's pinned version. Refresh them if the UI changes.
 
 ## The three stages
 

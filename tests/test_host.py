@@ -261,8 +261,28 @@ def test_setup_page_needs_the_password_and_is_reached_from_the_other_pages(host)
     assert (redirect.status_code, redirect.headers["location"]) == (303, "/login?next=/setup")
     host.post("/login", data={"password": "site"})
     page = host.get("/setup")
-    assert page.status_code == 200 and "Set up everything" in page.text
-    for command in ("scion init", "scion runtime-broker provide --make-default", "make setup"):
+    assert page.status_code == 200 and "Set up your factory" in page.text
+    for command in ("make setup", "scion hub projects create", "scion runtime-broker provide --project",
+                    "scion runtime-broker status", "scion start", "scion list", "scion attach", "scion server open"):
+        assert command in page.text
+    for obsolete in ("make dev", "make install", "cd freezer-store-cloud", "stage 1", "stage 2", "stage 3",
+                     "three stages", "git clone https://github.com/IsakHolmdahl/freezer-store-cloud"):
+        assert obsolete.lower() not in page.text.lower()
+    assert host.settings.llm_api_key not in page.text
+    for command in (".toolchain/", "OpenRouter", "freezer-store-cloud/fork"):
         assert command in page.text
     for path in ("/", "/map"):
         assert '<a href="/setup">Set up</a>' in host.get(path).text
+
+
+def test_setup_screenshots_are_only_served_after_login(host):
+    assert host.get("/setup/scion-git.webp", follow_redirects=False).status_code == 303
+    host.post("/login", data={"password": "site"})
+    html = host.get("/setup").text
+    for name in ("projects", "git", "project", "broker", "agent"):
+        url = f"/setup/scion-{name}.webp"
+        assert f'src="{url}"' in html
+        image = host.get(url)
+        assert image.status_code == 200 and image.headers["content-type"] == "image/webp"
+        assert image.content[8:12] == b"WEBP"
+    assert host.get("/setup/scion-unknown.webp").status_code == 404
