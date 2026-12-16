@@ -223,6 +223,12 @@ def create_app(settings: Settings | None = None, clock: Callable[[], float] = ti
                                            "warm_freezers", "hottest_c")} | {
             "endpoint": endpoint(request, store), "briefs": world.briefs(store)}
 
+    @site.get("/llm-key", dependencies=[Depends(visitor)])
+    async def llm_key() -> JSONResponse:
+        """The shared model key for the workshop. Behind the site password, never cached."""
+        return JSONResponse({"key": settings.llm_api_key or None, "note": settings.llm_api_key_note or None},
+                            headers={"Cache-Control": "no-store"})
+
     @site.get("/stores")
     async def stores(request: Request, who: Annotated[str, Depends(visitor)]) -> dict:
         rows = []

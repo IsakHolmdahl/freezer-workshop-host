@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     session_secret: str = ""                 # empty: generated and kept in data_dir
     data_dir: Path = Path("data")
     public_url: str = ""                     # e.g. https://freezers.example.com; empty: taken from the request
+    llm_api_key: str = ""                    # shown to logged-in attendees on the sign-up page; empty: no card
+    llm_api_key_note: str = ""               # e.g. "OpenRouter · expires Thursday 17:00"
 
     freezers_per_store: int = 10
     current_version: str = "1.4.2"

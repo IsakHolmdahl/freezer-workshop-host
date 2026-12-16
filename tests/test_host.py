@@ -26,7 +26,7 @@ def host(tmp_path):
     settings = Settings(_env_file=None, data_dir=tmp_path, site_password="site", admin_password="boss",
                         download_seconds=4, install_seconds=2,
                         attack_delay_seconds=10, wave_interval_seconds=20, attack_retry_seconds=5,
-                        legit_interval_seconds=5)
+                        legit_interval_seconds=5, llm_api_key="sk-test-key", llm_api_key_note="Test note")
     app = create_app(settings, clock, background=False)
     client = TestClient(app)
 
@@ -246,3 +246,11 @@ def test_login_lands_organisers_on_the_map_and_attendees_on_signup(host):
     assert to("boss", next="/") == "/map"
     assert to("site", next="/map") == "/map"
     assert to("nope") == "/login?failed=1"
+
+
+def test_llm_key_is_shown_only_after_login(host):
+    assert host.get("/site/llm-key").status_code == 401
+    host.post("/login", data={"password": "site"})
+    response = host.get("/site/llm-key")
+    assert response.json() == {"key": "sk-test-key", "note": "Test note"}
+    assert response.headers["cache-control"] == "no-store"
